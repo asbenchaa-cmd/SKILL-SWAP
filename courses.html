@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill Swap | الدورات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode:"class",
+    theme:{extend:{"colors":{"on-background":"#dae2fd","secondary":"#ffb690","surface-container-lowest":"#060e20","inverse-primary":"#006a61","secondary-fixed":"#ffdbca","surface-tint":"#6bd8cb","tertiary-fixed-dim":"#ffb59a","surface-dim":"#0b1326","tertiary-fixed":"#ffdbce","surface":"#0b1326","error":"#ffb4ab","background":"#0b1326","surface-bright":"#31394d","surface-container-low":"#131b2e","surface-container-high":"#222a3d","on-error-container":"#ffdad6","inverse-surface":"#dae2fd","on-primary-container":"#00302b","tertiary":"#ffb59a","surface-container-highest":"#2d3449","on-tertiary-fixed":"#370e00","on-surface-variant":"#bcc9c6","on-secondary-container":"#4a1c00","on-secondary-fixed-variant":"#783200","on-primary":"#003732","tertiary-container":"#d27956","primary-container":"#29a195","error-container":"#93000a","surface-container":"#171f33","secondary-fixed-dim":"#ffb690","primary-fixed-dim":"#6bd8cb","on-secondary":"#552100","outline-variant":"#3d4947","primary":"#6bd8cb","on-secondary-fixed":"#341100","on-tertiary":"#591c02","on-primary-fixed":"#00201d","outline":"#879391","on-tertiary-container":"#4f1700","on-primary-fixed-variant":"#005049","inverse-on-surface":"#283044","primary-fixed":"#89f5e7","on-surface":"#dae2fd","secondary-container":"#ec6a06","on-error":"#690005","surface-variant":"#2d3449","on-tertiary-fixed-variant":"#773215"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"1.5rem","full":"9999px"},"fontFamily":{"headline":["Tajawal","sans-serif"],"body":["Cairo","sans-serif"],"label":["Cairo","sans-serif"]}}}
+  }
+</script>
+<link rel="stylesheet" href="style-courses.css"/>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen">
+
+<!-- Course Detail Modal -->
+<div id="course-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm" id="modal-backdrop"></div>
+  <div class="modal-content relative bg-[#131b2e] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-outline-variant/20 z-10">
+    <!-- Modal Header Image -->
+    <div id="modal-header" class="h-48 relative flex items-center justify-center rounded-t-3xl overflow-hidden">
+      <span id="modal-emoji" class="text-7xl z-10">🐍</span>
+      <div class="absolute inset-0 bg-black/20"></div>
+    </div>
+    <!-- Modal Body -->
+    <div class="p-8">
+      <!-- Category & Title -->
+      <div class="flex justify-between items-start mb-4">
+        <h2 id="modal-title" class="text-2xl font-black font-headline text-on-surface leading-tight text-right flex-1 ml-4">Python للمبتدئين</h2>
+        <span id="modal-category" class="text-xs font-bold text-secondary bg-secondary/10 px-3 py-1 rounded-full whitespace-nowrap">برمجة</span>
+      </div>
+      <!-- Stats Row -->
+      <div class="flex items-center gap-4 text-sm text-on-surface-variant mb-6 flex-wrap">
+        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-base">schedule</span><span id="modal-hours">45 ساعة</span></div>
+        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-base">group</span><span id="modal-students">1,240 طالب</span></div>
+        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1;color:#ffb690;">star</span><span id="modal-rating">4.9 / 5</span></div>
+        <div class="flex items-center gap-1"><span class="material-symbols-outlined text-base">signal_cellular_alt</span><span id="modal-level">مبتدئ</span></div>
+      </div>
+      <!-- Description -->
+      <p id="modal-desc" class="text-on-surface-variant leading-relaxed mb-8 text-right"></p>
+
+      <!-- Instructor -->
+      <div class="bg-surface-container p-5 rounded-2xl mb-6 flex items-start gap-4 flex-row-reverse">
+        <div class="w-14 h-14 rounded-full overflow-hidden ring-2 ring-primary/30 flex-shrink-0">
+          <div id="modal-instructor-avatar" class="w-full h-full maghreb-glow flex items-center justify-center text-2xl font-black text-on-primary">أ</div>
+        </div>
+        <div class="text-right flex-1">
+          <div class="flex items-center gap-2 justify-end mb-1">
+            <span class="text-xs text-secondary font-bold bg-secondary/10 px-2 py-0.5 rounded-full">8 سنوات خبرة</span>
+            <span id="modal-instructor" class="font-bold text-on-surface">أيمن حداد</span>
+          </div>
+          <p class="text-xs text-on-surface-variant" id="modal-instructor-title">مهندس برمجيات</p>
+          <p class="text-xs text-on-surface-variant mt-1" id="modal-instructor-bio">مهندس برمجيات يعمل حالياً في شركة Sonatrach Digital. درّس أكثر من 1000 طالب.</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-primary">person</span>
+        </div>
+      </div>
+
+      <!-- Course Content -->
+      <div class="mb-6">
+        <h3 class="font-headline font-bold text-lg mb-4 text-right flex items-center gap-2 justify-end">
+          <span>محتوى الدورة</span>
+          <span class="material-symbols-outlined text-primary">format_list_bulleted</span>
+        </h3>
+        <div id="modal-curriculum" class="space-y-3"></div>
+      </div>
+
+      <!-- Session Types -->
+      <div class="mb-8">
+        <h3 class="font-headline font-bold text-lg mb-4 text-right flex items-center gap-2 justify-end">
+          <span>نوع الحصص المتاحة</span>
+          <span class="material-symbols-outlined text-primary">event_available</span>
+        </h3>
+        <div class="grid grid-cols-3 gap-3" id="modal-sessions">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-3 flex-row-reverse">
+        <button onclick="enrollCourse()" class="flex-1 py-4 rounded-full maghreb-glow text-on-primary-container font-headline font-black text-lg hover:scale-105 transition-transform flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined">bolt</span> سجّل الآن
+        </button>
+        <button onclick="closeModal()" class="px-6 py-4 rounded-full border border-outline-variant/30 text-on-surface font-bold hover:bg-surface-container-high transition-colors">
+          لاحقاً
+        </button>
+      </div>
+    </div>
+    <!-- Close Button -->
+    <button onclick="closeModal()" class="absolute top-4 left-4 w-10 h-10 bg-black/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/60 transition-colors z-20">
+      <span class="material-symbols-outlined text-base">close</span>
+    </button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[300] hidden">
+  <div class="bg-surface-container-high border border-primary/30 text-on-surface px-6 py-3 rounded-full shadow-2xl font-body text-sm flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+    <span id="toast-msg">تم التسجيل بنجاح!</span>
+  </div>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+  <div class="absolute top-0 right-0 h-full w-72 bg-surface-container-low border-l border-outline-variant/20 flex flex-col p-8 gap-6 slide-in-right">
+    <div class="flex justify-between items-center mb-4">
+      <button id="close-menu" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="text-xl font-black font-headline text-primary">SKILL SWAP</div>
+    </div>
+    <nav class="flex flex-col gap-2">
+      <a href="index.html" class="mobile-nav-link">🏠 الرئيسية</a>
+      <a href="courses.html" class="mobile-nav-link active-mobile">📚 الدورات</a>
+      <a href="partners.html" class="mobile-nav-link">🤝 الشركاء</a>
+      <a href="pricing.html" class="mobile-nav-link">💰 الأسعار</a>
+      <a href="ai.html" class="mobile-nav-link">🤖 AI Tutor</a>
+    </nav>
+    <div class="mt-auto">
+      <a href="account.html" class="block w-full py-3 rounded-full maghreb-glow text-on-primary-container font-headline font-bold text-center">حسابي</a>
+    </div>
+  </div>
+</div>
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0b1326]/80 backdrop-blur-xl flex justify-between items-center px-6 py-4 max-w-full mx-auto flex-row-reverse">
+  <div class="flex items-center gap-8">
+    <a href="index.html" class="text-2xl font-black bg-gradient-to-br from-[#6bd8cb] to-[#29a195] bg-clip-text text-transparent font-headline flex items-center gap-2">
+      <span class="bg-primary text-on-primary-container px-2 py-1 rounded-lg text-xl tracking-tighter">SS</span>
+      SKILL SWAP
+    </a>
+    <div class="hidden md:flex items-center gap-6">
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="index.html">Home</a>
+      <a class="text-[#6bd8cb] border-b-2 border-[#6bd8cb] pb-1 font-headline text-lg font-bold" href="courses.html">Courses</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="partners.html">Partners</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="pricing.html">Pricing</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="ai.html">AI Tutor</a>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <a href="account.html" class="hidden md:block px-6 py-2 rounded-full maghreb-glow text-on-primary-container font-headline font-bold hover:scale-105 transition-transform">My Account</a>
+    <button id="menu-toggle" class="md:hidden text-on-background p-2">
+      <span class="material-symbols-outlined text-primary text-3xl">menu</span>
+    </button>
+  </div>
+</nav>
+
+<main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+  <!-- Hero Header & Search -->
+  <header class="mb-16 text-center">
+    <h1 class="text-5xl md:text-6xl font-black font-headline mb-6 tracking-tight">
+      اكتشف <span class="bg-gradient-to-l from-primary to-primary-container bg-clip-text text-transparent">آفاقاً جديدة</span> للمعرفة
+    </h1>
+    <p class="text-on-surface-variant text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+      انضم إلى نخبة المتعلمين في الجزائر وطور مهاراتك مع دورات تدريبية مصممة خصيصاً لسوق العمل الحديث.
+    </p>
+    <div class="max-w-3xl mx-auto relative group">
+      <div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+      <div class="relative flex items-center bg-surface-container-high rounded-full p-2 border border-outline-variant/20 shadow-2xl">
+        <span class="material-symbols-outlined mr-4 text-on-surface-variant">search</span>
+        <input id="search-input" class="w-full bg-transparent border-none focus:ring-0 text-on-surface py-3 px-2 text-right placeholder:text-on-surface-variant/50" placeholder="ابحث عن دورتك القادمة (برمجة، تصميم، لغات...)" type="text"/>
+        <button class="maghreb-glow text-on-primary-container px-8 py-3 rounded-full font-bold font-headline hover:opacity-90 transition-opacity">بحث</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Filters -->
+  <div class="flex flex-wrap justify-center gap-3 mb-16" id="filter-buttons">
+    <button class="filter-btn active px-6 py-2 rounded-xl font-bold transition-all" data-filter="all">الكل</button>
+    <button class="filter-btn px-6 py-2 rounded-xl font-bold transition-all" data-filter="برمجة">البرمجة</button>
+    <button class="filter-btn px-6 py-2 rounded-xl font-bold transition-all" data-filter="تصميم">التصميم</button>
+    <button class="filter-btn px-6 py-2 rounded-xl font-bold transition-all" data-filter="لغات">اللغات</button>
+    <button class="filter-btn px-6 py-2 rounded-xl font-bold transition-all" data-filter="تسويق">التسويق</button>
+    <button class="filter-btn px-6 py-2 rounded-xl font-bold transition-all" data-filter="أعمال">الأعمال</button>
+  </div>
+
+  <!-- Course Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="courses-grid">
+    <!-- Cards generated by JS -->
+  </div>
+
+  <!-- Load More -->
+  <div class="mt-16 text-center">
+    <button id="load-more" class="px-12 py-4 rounded-full border border-primary text-primary font-bold hover:bg-primary/10 transition-all">تحميل المزيد من الدورات</button>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full pt-16 pb-8 px-8 bg-[#131b2e] border-t border-outline-variant/5">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-right w-full max-w-7xl mx-auto">
+    <div class="col-span-1 md:col-span-2">
+      <div class="text-xl font-bold text-[#dae2fd] mb-4 font-headline">SKILL SWAP</div>
+      <p class="text-[#dae2fd]/60 leading-relaxed font-body mb-6">منصة تعليمية تهدف إلى تمكين الكفاءات الجزائرية من خلال محتوى تعليمي راقٍ وبأحدث التقنيات العالمية.</p>
+    </div>
+    <div>
+      <h4 class="text-on-background font-bold mb-6 font-headline">روابط سريعة</h4>
+      <ul class="space-y-4 text-[#dae2fd]/60 font-body">
+        <li><a class="hover:text-[#6bd8cb] transition-colors" href="index.html">الرئيسية</a></li>
+        <li><a class="hover:text-[#6bd8cb] transition-colors" href="pricing.html">الأسعار</a></li>
+        <li><a class="hover:text-[#6bd8cb] transition-colors" href="#">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-on-background font-bold mb-6 font-headline">التصنيفات</h4>
+      <ul class="space-y-4 text-[#dae2fd]/60 font-body">
+        <li><a class="hover:text-[#6bd8cb] transition-colors" href="#">تطوير الويب</a></li>
+        <li><a class="hover:text-[#6bd8cb] transition-colors" href="#">الذكاء الاصطناعي</a></li>
+        <li><a class="hover:text-[#6bd8cb] transition-colors" href="#">اللغة الإنجليزية</a></li>
+        <li><a class="hover:text-[#6bd8cb] transition-colors" href="#">إدارة الأعمال</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-16 pt-8 border-t border-outline-variant/10 text-center text-[#dae2fd]/40 text-sm font-body">© 2024 SKILL SWAP. Designed for the Algerian intellectual spirit.</div>
+</footer>
+
+<script src="script-courses.js"></script>
+</body>
+</html>

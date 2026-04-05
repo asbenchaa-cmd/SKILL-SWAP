@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skill Swap | الأسعار</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode:"class",
+    theme:{extend:{"colors":{"on-background":"#dae2fd","secondary":"#ffb690","surface-container-lowest":"#060e20","inverse-primary":"#006a61","secondary-fixed":"#ffdbca","surface-tint":"#6bd8cb","tertiary-fixed-dim":"#ffb59a","surface-dim":"#0b1326","tertiary-fixed":"#ffdbce","surface":"#0b1326","error":"#ffb4ab","background":"#0b1326","surface-bright":"#31394d","surface-container-low":"#131b2e","surface-container-high":"#222a3d","on-error-container":"#ffdad6","inverse-surface":"#dae2fd","on-primary-container":"#00302b","tertiary":"#ffb59a","surface-container-highest":"#2d3449","on-tertiary-fixed":"#370e00","on-surface-variant":"#bcc9c6","on-secondary-container":"#4a1c00","on-secondary-fixed-variant":"#783200","on-primary":"#003732","tertiary-container":"#d27956","primary-container":"#29a195","error-container":"#93000a","surface-container":"#171f33","secondary-fixed-dim":"#ffb690","primary-fixed-dim":"#6bd8cb","on-secondary":"#552100","outline-variant":"#3d4947","primary":"#6bd8cb","on-secondary-fixed":"#341100","on-tertiary":"#591c02","on-primary-fixed":"#00201d","outline":"#879391","on-tertiary-container":"#4f1700","on-primary-fixed-variant":"#005049","inverse-on-surface":"#283044","primary-fixed":"#89f5e7","on-surface":"#dae2fd","secondary-container":"#ec6a06","on-error":"#690005","surface-variant":"#2d3449","on-tertiary-fixed-variant":"#773215"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"fontFamily":{"headline":["Tajawal","sans-serif"],"body":["Cairo","sans-serif"],"label":["Cairo","sans-serif"]}}}
+  }
+</script>
+<link rel="stylesheet" href="style-pricing.css"/>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-on-primary">
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[300] hidden">
+  <div class="bg-surface-container-high border border-primary/30 text-on-surface px-6 py-3 rounded-full shadow-2xl font-body text-sm flex items-center gap-3">
+    <span class="material-symbols-outlined text-primary text-base">check_circle</span>
+    <span id="toast-msg">تم الاشتراك بنجاح!</span>
+  </div>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+  <div class="absolute top-0 right-0 h-full w-72 bg-surface-container-low border-l border-outline-variant/20 flex flex-col p-8 gap-6 slide-in-right">
+    <div class="flex justify-between items-center mb-4">
+      <button id="close-menu" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="text-xl font-black font-headline text-primary">SKILL SWAP</div>
+    </div>
+    <nav class="flex flex-col gap-2">
+      <a href="index.html" class="mobile-nav-link">🏠 الرئيسية</a>
+      <a href="courses.html" class="mobile-nav-link">📚 الدورات</a>
+      <a href="partners.html" class="mobile-nav-link">🤝 الشركاء</a>
+      <a href="pricing.html" class="mobile-nav-link active-mobile">💰 الأسعار</a>
+      <a href="ai.html" class="mobile-nav-link">🤖 AI Tutor</a>
+    </nav>
+    <div class="mt-auto">
+      <a href="account.html" class="block w-full py-3 rounded-full maghreb-glow text-on-primary-container font-headline font-bold text-center">حسابي</a>
+    </div>
+  </div>
+</div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0b1326]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(11,19,38,0.5)]">
+  <div class="flex justify-between items-center px-6 py-4 max-w-full mx-auto flex-row-reverse">
+    <a href="index.html" class="text-2xl font-black bg-gradient-to-br from-[#6bd8cb] to-[#29a195] bg-clip-text text-transparent font-headline flex items-center gap-2 flex-row-reverse">
+      <span class="bg-gradient-to-br from-[#ffb690] to-[#ec6a06] w-10 h-10 flex items-center justify-center rounded-lg text-white text-xl font-black shadow-lg shadow-orange-500/20">SS</span>
+      SKILL SWAP
+    </a>
+    <div class="hidden md:flex gap-8 items-center">
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="index.html">Home</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="courses.html">Courses</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="partners.html">Partners</a>
+      <a class="text-[#6bd8cb] border-b-2 border-[#6bd8cb] pb-1 transition-all duration-300 font-headline text-lg font-bold" href="pricing.html">Pricing</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors font-headline text-lg font-bold" href="ai.html">AI Tutor</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="account.html" class="maghreb-glow text-on-primary-container px-6 py-2 rounded-full font-headline font-bold text-sm hover:scale-105 active:scale-95 transition-all">My Account</a>
+      <button id="menu-toggle" class="p-2 hover:bg-[#222a3d]/50 rounded-lg transition-all md:hidden">
+        <span class="material-symbols-outlined text-[#6bd8cb]">menu</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+  <!-- Hero Section -->
+  <header class="text-center mb-20 relative">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+    <h1 class="font-headline font-black text-5xl md:text-7xl mb-6 tracking-tight leading-tight">
+      استثمر في <span class="bg-gradient-to-l from-primary to-primary-container bg-clip-text text-transparent">مهاراتك</span>
+    </h1>
+    <p class="text-on-surface-variant text-xl max-w-2xl mx-auto mb-12">
+      اختر الخطة التي تناسب طموحاتك المهنية وابدأ رحلة التعلم مع أفضل الخبراء في الجزائر.
+    </p>
+    <!-- Billing Toggle -->
+    <div class="flex items-center justify-center gap-4 mb-16">
+      <span id="label-monthly" class="text-on-surface font-semibold text-lg transition-colors">شهري</span>
+      <button id="billing-toggle" class="relative w-16 h-8 bg-surface-container-high rounded-full p-1 cursor-pointer group" role="switch" aria-checked="false" aria-label="تبديل بين الدفع الشهري والسنوي">
+        <div id="toggle-knob" class="absolute left-1 top-1 w-6 h-6 bg-primary rounded-full transition-all duration-300 shadow-lg shadow-primary/30"></div>
+      </button>
+      <div class="flex items-center gap-2">
+        <span id="label-yearly" class="text-on-surface/50 font-semibold text-lg transition-colors">سنوي</span>
+        <span class="accent-glow text-on-secondary px-3 py-1 rounded-full text-xs font-bold">خصم 20%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pricing Bento Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-end mb-32">
+    <!-- Starter Plan -->
+    <div class="pricing-card bg-surface-container-low p-8 rounded-xl relative overflow-hidden group hover:bg-surface-container transition-colors border border-outline-variant/10">
+      <div class="mb-8">
+        <h3 class="font-headline text-2xl font-bold mb-2">Starter</h3>
+        <div class="flex items-baseline gap-2">
+          <span class="text-4xl font-black price-monthly" data-monthly="0" data-yearly="0">0</span>
+          <span class="text-on-surface-variant billing-label">دج/شهر</span>
+        </div>
+      </div>
+      <ul class="space-y-4 mb-10">
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+          <span>5 دورات تدريبية</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+          <span>تبادل خبرات (مرة/شهر)</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+          <span>AI Tutor (20 رسالة/يوم)</span>
+        </li>
+      </ul>
+      <button onclick="subscribe('Starter')" class="w-full py-4 border border-outline-variant rounded-full font-bold hover:bg-surface-container-highest transition-colors active:scale-95">
+        ابدأ مجاناً
+      </button>
+    </div>
+
+    <!-- Pro Plan (Featured) -->
+    <div class="pricing-card bg-surface-container-high p-10 rounded-xl relative overflow-hidden border-2 border-primary shadow-[0_20px_50px_rgba(11,19,38,0.8)] scale-105 z-10">
+      <div class="absolute top-0 right-0 p-4">
+        <span class="accent-glow text-on-secondary-container px-4 py-1 rounded-full text-xs font-black uppercase">الاكثر شعبية</span>
+      </div>
+      <div class="mb-8">
+        <h3 class="font-headline text-3xl font-bold mb-2">Pro</h3>
+        <div class="flex items-baseline gap-2">
+          <span class="text-5xl font-black text-primary price-monthly" data-monthly="1500" data-yearly="1200">1,500</span>
+          <span class="text-on-surface-variant billing-label">دج/شهر</span>
+        </div>
+      </div>
+      <ul class="space-y-5 mb-12">
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-2xl">verified</span>
+          <span class="font-bold">دورات غير محدودة</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-2xl">verified</span>
+          <span>10 جلسات VIP</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-2xl">verified</span>
+          <span class="font-bold">AI Tutor غير محدود</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-2xl">verified</span>
+          <span>شهادات معتمدة</span>
+        </li>
+      </ul>
+      <button onclick="subscribe('Pro')" class="w-full py-4 maghreb-glow text-on-primary-container rounded-full font-black text-lg hover:brightness-110 active:scale-95 transition-all shadow-lg">
+        اشترك الآن
+      </button>
+    </div>
+
+    <!-- Elite Plan -->
+    <div class="pricing-card bg-surface-container-low p-8 rounded-xl relative overflow-hidden group hover:bg-surface-container transition-colors border border-outline-variant/10">
+      <div class="mb-8">
+        <h3 class="font-headline text-2xl font-bold mb-2">Elite</h3>
+        <div class="flex items-baseline gap-2">
+          <span class="text-4xl font-black price-monthly" data-monthly="3500" data-yearly="2800">3,500</span>
+          <span class="text-on-surface-variant billing-label">دج/شهر</span>
+        </div>
+      </div>
+      <ul class="space-y-4 mb-10">
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-xl">star</span>
+          <span>VIP غير محدود</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-xl">star</span>
+          <span class="font-bold">مدرب شخصي مخصص</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-xl">star</span>
+          <span>ورش عمل شهرية حصرية</span>
+        </li>
+        <li class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary text-xl">star</span>
+          <span>دخول للمكتبة الفيزيائية</span>
+        </li>
+      </ul>
+      <button onclick="subscribe('Elite')" class="w-full py-4 border border-outline-variant rounded-full font-bold hover:bg-surface-container-highest transition-colors active:scale-95">
+        اختر خطة النخبة
+      </button>
+    </div>
+  </div>
+
+  <!-- Payment Methods Section -->
+  <section class="mt-20">
+    <div class="text-center mb-16">
+      <h2 class="font-headline text-4xl font-black mb-4">طرق الدفع المتاحة</h2>
+      <div class="flex items-center justify-center gap-2 text-[#6bd8cb]">
+        <span class="material-symbols-outlined">verified_user</span>
+        <p class="font-bold">جميع المعاملات مشفرة وآمنة 100%</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group relative">
+        <div class="absolute -top-3 left-4">
+          <span class="accent-glow text-[10px] font-black px-2 py-0.5 rounded-full text-white">POPULAR</span>
+        </div>
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">credit_card</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">CIB / الذهبية</h4>
+        <p class="text-on-surface-variant text-sm">دفع فوري وآمن</p>
+      </div>
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group relative">
+        <div class="absolute -top-3 left-4">
+          <span class="bg-primary text-[10px] font-black px-2 py-0.5 rounded-full text-on-primary">جديد</span>
+        </div>
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">smartphone</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">BaridiMob</h4>
+        <p class="text-on-surface-variant text-sm">عبر تطبيق بريد الجزائر</p>
+      </div>
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group">
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">account_balance</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">تحويل بنكي</h4>
+        <p class="text-on-surface-variant text-xs">CPA, BNA, BEA, BADR</p>
+      </div>
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group">
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">payments</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">دفع نقدي</h4>
+        <p class="text-on-surface-variant text-sm">في مراكزنا المعتمدة</p>
+      </div>
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group">
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">language</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">Paysera</h4>
+        <p class="text-on-surface-variant text-sm">دفع دولي سريع</p>
+      </div>
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group">
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">app_shortcut</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">Flexy / Mobilis</h4>
+        <p class="text-on-surface-variant text-sm">تعبئة رصيد هاتف</p>
+      </div>
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group">
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">PayPal</h4>
+        <p class="text-on-surface-variant text-sm">عالمي وموثوق</p>
+      </div>
+      <div class="payment-card bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 hover:border-primary/50 transition-all group">
+        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-primary">currency_bitcoin</span>
+        </div>
+        <h4 class="font-headline font-bold text-lg mb-1">Crypto USDT</h4>
+        <p class="text-on-surface-variant text-sm">عبر محفظة Binance</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full pt-16 pb-8 px-8 bg-[#131b2e]">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-right w-full max-w-7xl mx-auto">
+    <div class="md:col-span-1">
+      <div class="text-xl font-bold text-[#dae2fd] mb-4 font-headline">SkillSwap</div>
+      <p class="text-[#dae2fd]/60 leading-relaxed font-body text-sm">المنصة الأولى في الجزائر لتبادل الخبرات والمهارات الاحترافية بطابع عصري.</p>
+    </div>
+    <div>
+      <h5 class="text-[#6bd8cb] font-bold mb-6 font-headline">الوجهات</h5>
+      <ul class="space-y-3">
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="#">Oran</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="#">Algiers</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="#">Constantine</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="#">Annaba</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="text-[#6bd8cb] font-bold mb-6 font-headline">التصنيفات</h5>
+      <ul class="space-y-3">
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="courses.html">Graphic Design</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="courses.html">Development</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="courses.html">Business</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="ai.html">AI</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 class="text-[#6bd8cb] font-bold mb-6 font-headline">الدعم</h5>
+      <ul class="space-y-3">
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="#">Support</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="#">سياسة الخصوصية</a></li>
+        <li><a class="text-[#dae2fd]/60 hover:text-[#6bd8cb] transition-colors" href="#">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-16 pt-8 border-t border-outline-variant/10 text-center text-[#dae2fd]/40 text-sm">© 2024 SkillSwap. Designed for the Algerian intellectual spirit.</div>
+</footer>
+
+<script src="script-pricing.js"></script>
+</body>
+</html>

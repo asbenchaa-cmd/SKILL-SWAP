@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap | أمين - المساعد الذكي</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Cairo:wght@400;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode:"class",
+    theme:{extend:{"colors":{"on-background":"#dae2fd","secondary":"#ffb690","surface-container-lowest":"#060e20","inverse-primary":"#006a61","secondary-fixed":"#ffdbca","surface-tint":"#6bd8cb","tertiary-fixed-dim":"#ffb59a","surface-dim":"#0b1326","tertiary-fixed":"#ffdbce","surface":"#0b1326","error":"#ffb4ab","background":"#0b1326","surface-bright":"#31394d","surface-container-low":"#131b2e","surface-container-high":"#222a3d","on-error-container":"#ffdad6","inverse-surface":"#dae2fd","on-primary-container":"#00302b","tertiary":"#ffb59a","surface-container-highest":"#2d3449","on-tertiary-fixed":"#370e00","on-surface-variant":"#bcc9c6","on-secondary-container":"#4a1c00","on-secondary-fixed-variant":"#783200","on-primary":"#003732","tertiary-container":"#d27956","primary-container":"#29a195","error-container":"#93000a","surface-container":"#171f33","secondary-fixed-dim":"#ffb690","primary-fixed-dim":"#6bd8cb","on-secondary":"#552100","outline-variant":"#3d4947","primary":"#6bd8cb","on-secondary-fixed":"#341100","on-tertiary":"#591c02","on-primary-fixed":"#00201d","outline":"#879391","on-tertiary-container":"#4f1700","on-primary-fixed-variant":"#005049","inverse-on-surface":"#283044","primary-fixed":"#89f5e7","on-surface":"#dae2fd","secondary-container":"#ec6a06","on-error":"#690005","surface-variant":"#2d3449","on-tertiary-fixed-variant":"#773215"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"fontFamily":{"headline":["Tajawal","sans-serif"],"body":["Cairo","sans-serif"],"label":["Cairo","sans-serif"]}}}
+  }
+</script>
+<link rel="stylesheet" href="style-ai.css"/>
+</head>
+<body class="bg-background text-on-background font-body h-screen flex flex-col overflow-hidden">
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-[100] hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="mobile-menu-backdrop"></div>
+  <div class="absolute top-0 right-0 h-full w-72 bg-surface-container-low border-l border-outline-variant/20 flex flex-col p-8 gap-6 slide-in-right">
+    <div class="flex justify-between items-center mb-4">
+      <button id="close-menu" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="text-xl font-black font-headline text-primary">SKILL SWAP</div>
+    </div>
+    <nav class="flex flex-col gap-2">
+      <a href="index.html" class="mobile-nav-link">🏠 الرئيسية</a>
+      <a href="courses.html" class="mobile-nav-link">📚 الدورات</a>
+      <a href="partners.html" class="mobile-nav-link">🤝 الشركاء</a>
+      <a href="pricing.html" class="mobile-nav-link">💰 الأسعار</a>
+      <a href="ai.html" class="mobile-nav-link active-mobile">🤖 AI Tutor</a>
+    </nav>
+    <div class="mt-auto">
+      <a href="account.html" class="block w-full py-3 rounded-full maghreb-glow text-on-primary-container font-headline font-bold text-center">حسابي</a>
+    </div>
+  </div>
+</div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0b1326]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(11,19,38,0.5)]">
+  <div class="flex justify-between items-center px-6 py-4 max-w-full mx-auto flex-row-reverse">
+    <div class="flex items-center gap-4">
+      <a href="index.html" class="text-2xl font-black bg-gradient-to-br from-[#6bd8cb] to-[#29a195] bg-clip-text text-transparent font-headline flex items-center gap-3">
+        <div class="accent-glow w-10 h-10 rounded-lg flex items-center justify-center shadow-lg">
+          <span class="text-white font-black text-xl tracking-tighter">SS</span>
+        </div>
+        SkillSwap
+      </a>
+    </div>
+    <div class="hidden md:flex items-center gap-8 font-headline text-lg font-bold">
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors" href="index.html">Home</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors" href="courses.html">Courses</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors" href="partners.html">Partners</a>
+      <a class="text-[#dae2fd]/70 hover:text-[#dae2fd] transition-colors" href="pricing.html">Pricing</a>
+      <a class="text-[#6bd8cb] border-b-2 border-[#6bd8cb] pb-1 transition-all duration-300" href="ai.html">AI Tutor</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="account.html" class="maghreb-glow text-on-primary-container px-6 py-2 rounded-full font-bold transition-transform active:scale-95 hover:scale-105">My Account</a>
+      <button id="menu-toggle" class="md:hidden text-on-background p-2">
+        <span class="material-symbols-outlined text-on-background">menu</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content Area -->
+<main class="flex-grow pt-[72px] flex overflow-hidden">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="w-80 bg-surface-container-low flex flex-col border-l border-outline-variant/15 hidden lg:flex">
+    <div class="p-6 flex flex-col gap-8 h-full overflow-y-auto">
+      <!-- AI Logo & New Chat -->
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl maghreb-glow flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary-container text-3xl" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+          </div>
+          <div>
+            <h2 class="font-headline font-bold text-xl leading-none">مساعد الذكاء</h2>
+            <span class="text-xs text-primary/80 font-label">نشط الآن</span>
+          </div>
+        </div>
+        <button id="new-chat-btn" class="w-full py-3 rounded-xl maghreb-glow text-on-primary-container font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-95">
+          <span class="material-symbols-outlined text-base">add</span>
+          محادثة جديدة
+        </button>
+      </div>
+      <!-- Stats -->
+      <div class="bg-surface/50 rounded-xl p-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-surface/50 p-2 rounded-lg text-center">
+            <span id="msg-count" class="block text-xl font-bold text-primary">0</span>
+            <span class="text-[10px] text-on-surface-variant">رسالة اليوم</span>
+          </div>
+          <div class="bg-surface/50 p-2 rounded-lg text-center">
+            <span class="block text-xl font-bold text-primary">3</span>
+            <span class="text-[10px] text-on-surface-variant">مهارات مكتسبة</span>
+          </div>
+        </div>
+      </div>
+      <!-- Suggested Topics -->
+      <div class="flex flex-col gap-4">
+        <h3 class="text-sm font-bold text-on-surface/80 flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">history</span>
+          <span>مواضيع مقترحة لك</span>
+        </h3>
+        <div class="space-y-2" id="suggested-topics">
+          <button class="suggested-btn w-full text-right p-3 rounded-lg bg-surface-container-highest/30 hover:bg-surface-container-highest transition-colors text-sm border-r-4 border-primary" data-question="ما هي أفضل مجالات تطوير الويب في سوق العمل الجزائري 2024؟">
+            تطوير الويب في الجزائر 2024
+          </button>
+          <button class="suggested-btn w-full text-right p-3 rounded-lg hover:bg-surface-container-highest transition-colors text-sm text-on-surface-variant border-r-4 border-transparent" data-question="ما هي أساسيات التصميم الجرافيكي التي يجب أن يتعلمها المبتدئ؟">
+            أساسيات التصميم الجرافيكي
+          </button>
+          <button class="suggested-btn w-full text-right p-3 rounded-lg hover:bg-surface-container-highest transition-colors text-sm text-on-surface-variant border-r-4 border-transparent" data-question="كيف أبدأ مشروع تجارة إلكترونية في الجزائر؟">
+            التجارة الإلكترونية محلياً
+          </button>
+        </div>
+      </div>
+      <!-- Skill Chips -->
+      <div class="flex flex-col gap-4 mt-auto">
+        <h3 class="text-sm font-bold text-on-surface/80">مهارات قيد التطوير</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-surface-variant rounded-full text-xs border border-outline-variant/20">Python</span>
+          <span class="px-3 py-1 bg-surface-variant rounded-full text-xs border border-outline-variant/20">UI/UX</span>
+          <span class="px-3 py-1 bg-surface-variant rounded-full text-xs border border-outline-variant/20">SEO</span>
+          <span class="px-3 py-1 bg-surface-variant rounded-full text-xs border border-outline-variant/20">Marketing</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT CHAT INTERFACE -->
+  <section class="flex-grow flex flex-col bg-surface overflow-hidden relative">
+    <!-- Chat Header -->
+    <header class="p-6 maghreb-glow flex items-center justify-between shadow-lg z-10">
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <div class="w-12 h-12 rounded-full border-2 border-on-primary-container overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary-container text-2xl" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+          </div>
+          <span class="absolute bottom-0 left-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full animate-pulse"></span>
+        </div>
+        <div>
+          <h1 class="font-headline font-black text-xl text-on-primary-container">أمين: مرشدك الذكي</h1>
+          <p class="text-xs text-on-primary-container/70">متخصص في المسارات المهنية الجزائرية</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="clear-chat" class="p-2 hover:bg-white/10 rounded-full transition-colors text-on-primary-container" title="مسح المحادثة">
+          <span class="material-symbols-outlined">delete_sweep</span>
+        </button>
+        <button class="p-2 hover:bg-white/10 rounded-full transition-colors text-on-primary-container">
+          <span class="material-symbols-outlined">more_vert</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Messages Area -->
+    <div class="flex-grow overflow-y-auto p-6 space-y-6 flex flex-col" id="chat-messages">
+      <!-- Welcome AI Message -->
+      <div class="flex gap-4 max-w-[85%] self-start ai-message">
+        <div class="flex-shrink-0 w-8 h-8 rounded-full maghreb-glow flex items-center justify-center">
+          <span class="material-symbols-outlined text-xs text-on-primary-container" style="font-variation-settings:'FILL' 1;">smart_toy</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="bg-white text-[#0b1326] p-5 rounded-2xl rounded-tr-none shadow-xl leading-relaxed text-base border border-outline-variant/10">
+            مرحباً بك! أنا <strong>أمين</strong>، رفيقك في رحلتك التعليمية 🇩🇿<br/><br/>
+            أنا هنا لمساعدتك في:<br/>
+            • اختيار المسار المهني المناسب<br/>
+            • شرح مفاهيم البرمجة والتصميم<br/>
+            • فهم سوق العمل الجزائري<br/>
+            • الإجابة على أسئلتك التقنية<br/><br/>
+            كيف يمكنني مساعدتك اليوم؟
+          </div>
+          <span class="text-[10px] text-on-surface-variant text-left px-2" id="welcome-time"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Footer / Input -->
+    <footer class="p-6 bg-surface-container-low/50 border-t border-outline-variant/10">
+      <!-- Quick Prompt Chips -->
+      <div class="flex items-center gap-3 overflow-x-auto pb-4 no-scrollbar mb-2" id="quick-prompts">
+        <button class="quick-btn flex-shrink-0 px-4 py-2 bg-surface-container-highest rounded-full text-sm hover:border-primary border border-transparent transition-all" data-q="ما هي أفضل المنصات للعمل الحر في الجزائر؟">
+          أفضل المنصات للعمل الحر
+        </button>
+        <button class="quick-btn flex-shrink-0 px-4 py-2 bg-surface-container-highest rounded-full text-sm hover:border-primary border border-transparent transition-all" data-q="كيف أحصل على أول عميل في مجال الفريلانس؟">
+          كيف أحصل على أول عميل؟
+        </button>
+        <button class="quick-btn flex-shrink-0 px-4 py-2 bg-surface-container-highest rounded-full text-sm hover:border-primary border border-transparent transition-all" data-q="شرح مفهوم State Management ببساطة">
+          شرح مفاهيم الـ State Management
+        </button>
+        <button class="quick-btn flex-shrink-0 px-4 py-2 bg-surface-container-highest rounded-full text-sm hover:border-primary border border-transparent transition-all" data-q="ما هي طرق الدفع الإلكتروني المتاحة للمستقلين في الجزائر؟">
+          طرق الدفع الإلكتروني المتاحة
+        </button>
+      </div>
+      <!-- Input Box -->
+      <div class="relative bg-surface-container-highest rounded-2xl p-4 shadow-inner flex items-end gap-3 border border-outline-variant/20 focus-within:border-primary/50 transition-all">
+        <button class="p-2 hover:bg-surface-variant rounded-full text-on-surface-variant transition-colors">
+          <span class="material-symbols-outlined">attach_file</span>
+        </button>
+        <textarea id="chat-input" class="flex-grow bg-transparent border-none focus:ring-0 text-on-surface resize-none py-2 px-0 text-base leading-relaxed max-h-32" placeholder="اسألني أي شيء عن المهارات أو سوق العمل..." rows="1"></textarea>
+        <div class="flex items-center gap-2">
+          <button id="send-btn" class="maghreb-glow w-12 h-12 rounded-xl flex items-center justify-center shadow-lg active:scale-95 transition-transform hover:brightness-110">
+            <span class="material-symbols-outlined text-on-primary-container -rotate-45" style="font-variation-settings:'FILL' 1;">send</span>
+          </button>
+        </div>
+      </div>
+      <p class="text-center text-[10px] text-on-surface-variant mt-3">
+        قد يرتكب الذكاء الاصطناعي بعض الأخطاء. نوصي دائماً بالتأكد من المعلومات الهامة.
+      </p>
+    </footer>
+
+    <!-- Background Decorations -->
+    <div class="absolute top-1/4 -right-24 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+    <div class="absolute bottom-1/4 -left-24 w-96 h-96 bg-secondary/5 blur-[120px] rounded-full -z-10"></div>
+  </section>
+</main>
+
+<script src="script-ai.js"></script>
+</body>
+</html>
